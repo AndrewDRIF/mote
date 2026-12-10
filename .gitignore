@@ -13,3 +13,15 @@ test-results/
 
 # Locally built install packages
 releases/
+
+# Secrets, personal data and local logs
+.env
+.env.*
+android/keystore.properties
+*.p12
+*.pem
+*.key
+backups/
+coverage/
+docs/scratch/
+*.log
