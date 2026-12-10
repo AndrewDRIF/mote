@@ -2,6 +2,11 @@
 
 给每个念头一个去处。一个本地优先的记录与待办 APP，适配安卓手机，也可以在 Mac 浏览器使用。
 
+项目主页：<https://github.com/AndrewDRIF/shinian>
+版本下载与更新：<https://github.com/AndrewDRIF/shinian/releases>
+
+正式签名发布使用项目根目录的 `正式签名打包.command`，第一次签名与 GitHub Release 的完整步骤见 `docs/PUBLISHING.md`。源码采用 MIT 许可证。
+
 ## 已实现
 
 - 待办、灵感、待查、文案四类记录，统一快速新建入口。
@@ -129,7 +134,8 @@ src/controls.tsx     日期日历、排序菜单、自动消散提示
 src/domain.test.ts   查询与备份规则测试
 android/             Capacitor 原生安卓工程
 capacitor.config.ts  包名、名称与网页输出配置
-scripts/             图标生成、浏览器端到端验证
+scripts/             图标、浏览器验证、正式签名与 GitHub 发布脚本
+docs/                需求、版本流程和首次发布指南
 ```
 
 界面不直接读写存储。可以替换 `EntryRepository` 为 SQLite/远端同步实现，同时保留记录结构。当前 Preferences（安卓）/localStorage（网页）适合个人文字记录，记录量大或接入附件时应迁移到数据库，不应把图片直接塞进 JSON。未来添加云同步需要设备时钟冲突处理、永久删除墓碑、认证和加密设计；当前备份合并不是实时同步协议。

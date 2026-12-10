@@ -1,6 +1,6 @@
 {
   "name": "shinian",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:e2e": "node scripts/test-e2e.mjs",
     "android:sync": "npm run build && cap sync android",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "android:release": "python3 scripts/release-android.py",
+    "github:publish": "python3 scripts/publish-github.py"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",

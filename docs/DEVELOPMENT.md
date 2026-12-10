@@ -101,7 +101,7 @@ Conventional Commits。标题一行，不超过 50 个字符，句末不加句�
 - `versionCode` 只增不减，决定能否覆盖安装。
 - `versionName`、标签、`package.json` 的 `version` 三者一致。
 - 当前使用本机 debug 签名 `~/.android/debug.keystore`，自用足够。不要清理该文件，否则无法覆盖更新。
-- 对外分发前生成独立的 release 密钥，密码放在 `android/keystore.properties`，密钥文件备份到仓库之外。丢失密钥后无法覆盖更新。
+- 对外分发使用 `npm run android:release` 生成独立密钥和正式包。密码只在本机终端输入，不写入仓库或配置；文件在仓库外备份。详细步骤见 `docs/PUBLISHING.md`。
 - APK、截图、构建产物不入库，见 `.gitignore`。
 
 ## 9. 不入库的内容
@@ -112,4 +112,4 @@ Conventional Commits。标题一行，不超过 50 个字符，句末不加句�
 
 ## 10. 远端
 
-当前仓库只有本地 `main`。GitHub 私有仓库或自建 bare 仓库都可以，添加后执行 `git push -u origin main --tags`。没有远端时，提交和标签只存在于这块磁盘上。
+当前远端状态以 `git remote -v` 为准。首次公开发布流程见 `docs/PUBLISHING.md`；新版本先人工评审源码与安装包，再运行 `npm run github:publish -- 账号/仓库名`。密钥不上传 GitHub，也未配置云端签名。
