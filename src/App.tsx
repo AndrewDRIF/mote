@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { App as NativeApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { Archive, ArrowDownToLine, ArrowUpFromLine, Check, CheckCheck, ChevronRight, Circle, CalendarDays, Feather, FileText, Hash, Inbox, LayoutGrid, Lightbulb, ListTodo, LoaderCircle, Plus, RotateCcw, Search, Settings, ShieldCheck, Sparkles, Star, Trash2, X } from 'lucide-react';
+import { Archive, ArrowDownToLine, ArrowUpFromLine, Check, CheckCheck, ChevronDown, ChevronRight, Circle, CalendarDays, Feather, FileText, Hash, Inbox, LayoutGrid, Lightbulb, ListTodo, LoaderCircle, Plus, RotateCcw, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Star, Trash2, X } from 'lucide-react';
 import { KINDS, PRIORITIES, priorityLabels, priorityHints, kindLabels, displayDate, entryTitle, mergeEntries, newEntry, parseSnapshot, selectEntries, type Entry, type Kind, type Snapshot, type SortOrder, type View } from './domain';
 import { exportBackup, repository } from './storage';
 import BrowserUpdates from './BrowserUpdates';
@@ -25,6 +25,9 @@ function Editor({ initial, onSave, onClose, busy }: { initial: Entry; onSave: (e
   const [entry, setEntry] = useState(initial);
   const [tags, setTags] = useState(initial.tags.join(' '));
   const [error, setError] = useState('');
+  const isNew = initial.title === '';
+  const [moreOpen, setMoreOpen] = useState(!isNew);
+  const moreId = useId();
   const dirty = JSON.stringify(entry) !== JSON.stringify(initial) || tags !== initial.tags.join(' ');
   const close = () => { if (!busy && (!dirty || window.confirm('还有未保存的内容，确定放弃吗？'))) onClose(); };
   const submit = async (event: FormEvent) => {
@@ -36,18 +39,30 @@ function Editor({ initial, onSave, onClose, busy }: { initial: Entry; onSave: (e
     try { await onSave({ ...entry, title: entryTitle(entry.title, entry.body), tags: cleanedTags, updatedAt: new Date().toISOString() }); }
     catch { setError('本地保存失败，草稿已保留在此处。请检查剩余空间后重试。'); }
   };
-  return <Modal title={initial.title ? '编辑记录' : '留住一个念头'} onClose={close} className="editor">
-    <form onSubmit={submit}>
-      <div className="kind-picker">{KINDS.map(k => { const Icon = icons[k]; return <button type="button" key={k} className={`kind-option ${entry.kind === k ? 'selected' : ''}`} onClick={() => setEntry({ ...entry, kind: k })}><Icon size={18} />{kindLabels[k]}</button>; })}</div>
-      <label className="sr-only" htmlFor="entry-body">详细内容</label><textarea id="entry-body" className="body-input" placeholder="直接说说或写下你的想法……
-不必想标题，先把内容记下来。" maxLength={100000} rows={6} value={entry.body} onChange={e => setEntry({ ...entry, body: e.target.value })} autoFocus />
-      <details className="optional-title" open={initial.title ? true : undefined}><summary>标题<span>可不填，自动从内容取名</span></summary><label className="sr-only" htmlFor="entry-title">标题</label><input id="entry-title" className="title-input" placeholder="想起名字时，再填一个也可以" maxLength={120} value={entry.title} onChange={e => setEntry({ ...entry, title: e.target.value })} /></details>
-      <section className="priority-section" aria-label="优先级"><div className="field-caption"><span>优先级</span><small>按重要程度整理</small></div><div className="priority-picker" role="group" aria-label="选择优先级">{PRIORITIES.map(priority => <button type="button" key={priority} className={`priority-choice priority-${priority} ${entry.priority === priority ? 'selected' : ''}`} aria-pressed={entry.priority === priority} onClick={() => setEntry({ ...entry, priority })}><span><i />{priorityLabels[priority]}{entry.priority === priority && <Check size={13} />}</span><small>{priorityHints[priority]}</small></button>)}</div></section>
-      <div className="editor-meta"><label><Hash size={16} />标签<input aria-label="标签" placeholder="空格分隔，如 工作 写作" value={tags} onChange={e => setTags(e.target.value)} maxLength={400} /></label></div>
-      <DatePicker value={entry.due} onChange={due => setEntry({ ...entry, due })} />
-      <div className="editor-options"><button type="button" className={`option-pill ${entry.starred ? 'is-starred' : ''}`} onClick={() => setEntry({ ...entry, starred: !entry.starred })}><Star size={16} fill={entry.starred ? 'currentColor' : 'none'} />{entry.starred ? '已加星标' : '加个星标'}</button></div>
-      {error && <p role="alert" className="inline-error">{error}</p>}
-      <footer className="editor-footer"><span>先记下来，就已经是开始。</span><button type="submit" className="primary" disabled={busy}>{busy ? <LoaderCircle className="spin" size={17} /> : <Check size={17} />}保存记录</button></footer>
+  const tagCount = new Set(tags.split(/[\s,，#]+/).map(tag => tag.trim()).filter(Boolean)).size;
+  const summary = [priorityLabels[entry.priority], entry.due ? displayDate(entry.due) : '不设日期', tagCount ? `${tagCount} 个标签` : '', entry.starred ? '已加星标' : '', entry.title.trim() ? '有标题' : ''].filter(Boolean).join(' · ');
+  const extras = <div className="editor-extras">
+    <label className="editor-field"><span>标题<small>可不填，自动从内容取名</small></span><input id="entry-title" aria-label="标题" placeholder="想起名字时，再填一个也可以" maxLength={120} value={entry.title} onChange={e => setEntry({ ...entry, title: e.target.value })} /></label>
+    <section className="priority-section" aria-label="优先级"><div className="field-caption"><span>优先级</span><small>按重要程度整理</small></div><div className="priority-picker" role="group" aria-label="选择优先级">{PRIORITIES.map(priority => <button type="button" key={priority} className={`priority-choice priority-${priority} ${entry.priority === priority ? 'selected' : ''}`} aria-pressed={entry.priority === priority} onClick={() => setEntry({ ...entry, priority })}><span><i />{priorityLabels[priority]}{entry.priority === priority && <Check size={13} />}</span><small>{priorityHints[priority]}</small></button>)}</div></section>
+    <label className="editor-field"><span><Hash size={14} />标签</span><input aria-label="标签" placeholder="空格分隔，如 工作 写作" value={tags} onChange={e => setTags(e.target.value)} maxLength={400} /></label>
+    <DatePicker value={entry.due} onChange={due => setEntry({ ...entry, due })} />
+    <div className="editor-options"><button type="button" className={`option-pill ${entry.starred ? 'is-starred' : ''}`} onClick={() => setEntry({ ...entry, starred: !entry.starred })}><Star size={16} fill={entry.starred ? 'currentColor' : 'none'} />{entry.starred ? '已加星标' : '加个星标'}</button></div>
+  </div>;
+  return <Modal title={isNew ? '留住一个念头' : '编辑记录'} onClose={close} className={`editor ${isNew ? 'editor-compact' : 'editor-full'}`}>
+    <form className="editor-form" onSubmit={submit}>
+      <div className="editor-body">
+        <div className="kind-picker">{KINDS.map(k => { const Icon = icons[k]; return <button type="button" key={k} className={`kind-option ${entry.kind === k ? 'selected' : ''}`} onClick={() => setEntry({ ...entry, kind: k })}><Icon size={18} />{kindLabels[k]}</button>; })}</div>
+        <label className="sr-only" htmlFor="entry-body">详细内容</label><textarea id="entry-body" className="body-input" placeholder="直接说说或写下你的想法……" maxLength={100000} rows={isNew ? 4 : 6} value={entry.body} onChange={e => setEntry({ ...entry, body: e.target.value })} autoFocus />
+        {isNew ? <>
+          <button type="button" className="more-toggle" aria-expanded={moreOpen} aria-controls={moreId} onClick={() => setMoreOpen(!moreOpen)}><span className="more-toggle-icon"><SlidersHorizontal size={17} /></span><span><strong>补充信息</strong><small>{summary}</small></span><ChevronDown className={moreOpen ? 'expanded' : ''} size={17} /></button>
+          {moreOpen && <div id={moreId} className="editor-more">{extras}</div>}
+        </> : extras}
+      </div>
+      <footer className="editor-footer">
+        {error && <p role="alert" className="inline-error">{error}</p>}
+        {!isNew && <span>先记下来，就已经是开始。</span>}
+        <button type="submit" className="primary" disabled={busy}>{busy ? <LoaderCircle className="spin" size={17} /> : <Check size={17} />}保存记录</button>
+      </footer>
     </form>
   </Modal>;
 }
@@ -125,7 +140,7 @@ export default function App() {
   const count = (v: View) => selectEntries(entries, v).length;
   const remove = (entry: Entry) => {
     if (entry.deletedAt) { setConfirmDelete(entry); return; }
-    void patch(entry.id, { deletedAt: new Date().toISOString() }).then(() => setToast({ message: '已移入回收站', undo: () => { void patch(entry.id, { deletedAt: null }).catch(() => {}); setToast(null); } })).catch(() => {});
+    void patch(entry.id, { deletedAt: new Date().toISOString() }).then(() => setToast({ message: '已移入回收站' })).catch(() => {});
   };
   const loadBackup = async (file?: File) => {
     if (!file) return;
@@ -163,7 +178,7 @@ export default function App() {
     <button className="mobile-fab" aria-label="新建记录" onClick={() => add()} disabled={!loaded}><Plus size={27} /></button>
     <nav className="bottom-nav" aria-label="手机导航">{([['all', Inbox, '记录'], ['starred', Star, '星标'], ['completed', CheckCheck, '完成']] as const).map(([v, Icon, label]) => <button key={v} onClick={() => go(v)} className={view === v ? 'active' : ''} aria-current={view === v ? 'page' : undefined}><Icon size={21} /><span>{label}</span></button>)}</nav>
     {editor && <Editor key={editor.id} initial={editor} busy={busy} onClose={() => setEditor(null)} onSave={async entry => { await commit(old => old.some(e => e.id === entry.id) ? old.map(e => e.id === entry.id ? entry : e) : [entry, ...old]); setEditor(null); setToast({ message: '念头已收好' }); }} />}
-    {settings && <Modal title="我的拾念" onClose={() => { if (!busy) setSettings(false); }} className="settings-modal"><div className="settings-intro"><span className="brand-mark"><Feather size={26} /></span><div><strong>一个安静的念头收纳处</strong><p>拾念 v1.1 · 本地优先 · 无需登录</p></div></div><div className="privacy-note"><ShieldCheck size={20} /><p>记录保存在当前设备，本应用不上传内容。换设备、卸载或清除应用数据前，请导出备份；备份是明文文件，请自行妥善保管。日期用于整理，暂不发送系统提醒。</p></div><h3 className="settings-section">数据与备份 <span>{entries.length} 条记录（含回收站）</span></h3><button className="settings-row" disabled={!loaded || busy} onClick={() => { void exportBackup({ version: 2, entries: current.current }).catch(() => setToast({ message: '导出未完成，请重试并选择保存位置。', error: true })); }}><span className="settings-row-icon"><ArrowUpFromLine size={20} /></span><span><strong>导出全部记录</strong><small>JSON 文件，可用于迁移和恢复</small></span><ChevronRight size={17} /></button><button className="settings-row" disabled={!loaded || busy} onClick={() => importRef.current?.click()}><span className="settings-row-icon"><ArrowDownToLine size={20} /></span><span><strong>从备份导入</strong><small>合并记录，相同记录保留较新版本</small></span><ChevronRight size={17} /></button><input ref={importRef} className="sr-only" tabIndex={-1} type="file" accept=".json,application/json" aria-label="选择备份文件" onChange={e => { void loadBackup(e.target.files?.[0]); e.target.value = ''; }} /><button className="settings-row" onClick={() => { go('trash'); setSettings(false); }}><span className="settings-row-icon"><Archive size={20} /></span><span><strong>回收站</strong><small>{count('trash')} 条记录，可恢复或永久删除</small></span><ChevronRight size={17} /></button><p className="settings-footnote">让脑海轻一点，让想法走远一点。</p></Modal>}
+    {settings && <Modal title="我的拾念" onClose={() => { if (!busy) setSettings(false); }} className="settings-modal"><div className="settings-intro"><span className="brand-mark"><Feather size={26} /></span><div><strong>一个安静的念头收纳处</strong><p>拾念 v1.2.0 · 本地优先 · 无需登录</p></div></div><div className="privacy-note"><ShieldCheck size={20} /><p>记录保存在当前设备，本应用不上传内容。换设备、卸载或清除应用数据前，请导出备份；备份是明文文件，请自行妥善保管。日期用于整理，暂不发送系统提醒。</p></div><h3 className="settings-section">数据与备份 <span>{entries.length} 条记录（含回收站）</span></h3><button className="settings-row" disabled={!loaded || busy} onClick={() => { void exportBackup({ version: 2, entries: current.current }).catch(() => setToast({ message: '导出未完成，请重试并选择保存位置。', error: true })); }}><span className="settings-row-icon"><ArrowUpFromLine size={20} /></span><span><strong>导出全部记录</strong><small>JSON 文件，可用于迁移和恢复</small></span><ChevronRight size={17} /></button><button className="settings-row" disabled={!loaded || busy} onClick={() => importRef.current?.click()}><span className="settings-row-icon"><ArrowDownToLine size={20} /></span><span><strong>从备份导入</strong><small>合并记录，相同记录保留较新版本</small></span><ChevronRight size={17} /></button><input ref={importRef} className="sr-only" tabIndex={-1} type="file" accept=".json,application/json" aria-label="选择备份文件" onChange={e => { void loadBackup(e.target.files?.[0]); e.target.value = ''; }} /><button className="settings-row" onClick={() => { go('trash'); setSettings(false); }}><span className="settings-row-icon"><Archive size={20} /></span><span><strong>回收站</strong><small>{count('trash')} 条记录，可恢复或永久删除</small></span><ChevronRight size={17} /></button><p className="settings-footnote">让脑海轻一点，让想法走远一点。</p></Modal>}
     {pendingImport && <Modal title="合并备份" onClose={() => { if (!busy) setPendingImport(null); }} className="small-modal"><p className="confirm-copy">备份包含 {pendingImport.entries.length} 条记录。导入会与当前记录合并，相同 ID 保留更新时间较新的版本（包括完成和删除状态）。建议先导出当前备份。</p><div className="confirm-actions"><button className="secondary" disabled={busy} onClick={() => setPendingImport(null)}>取消</button><button className="primary" disabled={busy} onClick={() => { void commit(old => mergeEntries(old, pendingImport.entries)).then(() => { setPendingImport(null); setToast({ message: '备份已合并' }); }).catch(() => {}); }}>确认合并</button></div></Modal>}
     {confirmDelete && <Modal title="永久删除这条记录？" onClose={() => { if (!busy) setConfirmDelete(null); }} className="small-modal"><p className="confirm-copy">「{confirmDelete.title}」将从本机永久移除，此操作无法撤销。你也可以先导出备份。</p><div className="confirm-actions"><button className="secondary" disabled={busy} onClick={() => setConfirmDelete(null)}>保留记录</button><button className="danger" disabled={busy} onClick={() => { void commit(old => old.filter(e => e.id !== confirmDelete.id)).then(() => { setConfirmDelete(null); setToast({ message: '已永久删除' }); }).catch(() => {}); }}>永久删除</button></div></Modal>}
     {toast && <Toast toast={toast} onDismiss={() => setToast(null)} />}
