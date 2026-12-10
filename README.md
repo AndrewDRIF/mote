@@ -27,7 +27,7 @@
 - 新建页改为短页面，保存按钮固定在可视区底部；标题、优先级、日期、标签、星标收在“补充信息”里。
 - 安卓 Activity 明确使用 `adjustResize`，让页面可视区随软键盘缩小。
 - 数据格式不变，直接覆盖安装，不要卸载旧版。
-- 真机 vivo V2323A 已确认：新建时键盘自动弹出，保存按钮在键盘上方，无需下滑。
+- 已在安卓真机确认：新建时键盘自动弹出，保存按钮在键盘上方，无需下滑。
 
 1.2.0 安装包：`releases/拾念-1.2.0-debug.apk`。已通过前端构建、9 项核心规则测试、浏览器交互回归、安卓 debug 构建和签名校验；签名与 1.1.0 一致。
 
@@ -44,21 +44,12 @@
 
 版本计划见 `docs/ROADMAP.md`，更新记录见 `docs/CHANGELOG.md`，工程流程见 `docs/DEVELOPMENT.md`。
 
-## 本机环境（2026-12-10 已配置）
-
-- Node.js 24.24.0 / npm 11.21.3，安装在 `~/.local/opt/`，命令链接在 `~/.local/bin/`。
-- Android Studio Rabbit 3 / 2026.2.3，安装在 `/Applications/Android Studio.app`，首次启动向导已完成。
-- SDK：`~/Library/Android/sdk`，已安装 Android 36、Build Tools 35.0.0 / 36.0.0、Platform Tools。
-- Java：独立安装 Zulu OpenJDK 21。当前 Android Studio 自带 Java 25，因此本项目使用独立 Java 21；Gradle 8.14.3 已验证可正常启动并成功构建 debug APK。
-- 终端环境变量位于 `~/.zprofile`。新开终端生效；已有终端可执行 `source ~/.zprofile`。
-- 本机 SDK 路径写在 `android/local.properties`；Android Studio 的 Gradle Java 路径写在 `android/.gradle/config.properties`，均为本机配置，不应提交到 Git。
-
 ## 1. 先在 Mac 运行
 
 安装 [Node.js 24 LTS](https://nodejs.org/)（带 npm），重新打开终端。项目用 Capacitor 8；Node 至少需要 22，推荐使用 24。
 
 ```bash
-cd "/Users/liguangfei/CodexProjects/AI与算法/代码项目/daiban_app"
+cd "/你的项目路径/daiban_app"
 npm ci
 npm run dev
 ```
@@ -102,7 +93,7 @@ npm run android:open
 
 这是用于自己体验的 debug APK。正式分发时使用 **Build → Generate Signed App Bundle / APK** 创建 release 签名包。妥善保管签名密钥，以后覆盖安装必须使用相同包名和签名。不要把密钥提交到 Git。
 
-**2026-12-10 已完成本机配置和安卓编译**：`./gradlew :app:assembleDebug` 成功，最新版 APK 位于 `releases/拾念-1.1.0-debug.apk`（约 4.1 MB），也可在上述默认输出目录找到。安装包已检查签名与应用信息，Android Studio 已识别连接的 vivo V2323A，尚未安装到手机进行运行验证。你可以直接把 `releases/` 中的 APK 传到手机安装，无需再次完成环境安装。
+debug 构建成功后会输出 `android/app/build/outputs/apk/debug/app-debug.apk`。正式分发包请按 `docs/PUBLISHING.md` 使用独立的签名密钥构建。
 
 ### 后续更新
 
