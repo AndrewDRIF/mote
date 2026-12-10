@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MOTE（拾念）隐私政策与用户协议">
+  <meta name="theme-color" content="#7560a5">
+  <title>MOTE（拾念）· 隐私政策与用户协议</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #37343c;
+      --muted: #77717b;
+      --soft: #9a929d;
+      --line: #e8e3df;
+      --paper: #fffefa;
+      --wash: #f7f5f0;
+      --violet: #7560a5;
+      --violet-soft: #eee8f4;
+      --green-soft: #edf4ef;
+      --amber-soft: #faf3e4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--wash);
+      font: 15px/1.85 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #66508e; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #4f3678; }
+    .hero {
+      padding: 48px 24px 42px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 12%, #c8b7d9 0 110px, transparent 111px),
+        radial-gradient(circle at 72% 100%, #9480b3 0 180px, transparent 181px),
+        linear-gradient(135deg, #66518c, #846cae);
+    }
+    .hero-inner, main, footer { width: min(860px, calc(100% - 36px)); margin: auto; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 34px; font-size: 12px; letter-spacing: 2px; color: #eee8f5; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid #ffffff42; border-radius: 12px; background: #ffffff16;
+      font-size: 17px; letter-spacing: 0; color: #fff5dd;
+    }
+    .brand strong { color: #fff; font-weight: 600; }
+    .hero h1 { max-width: 650px; margin: 0; font-size: clamp(29px, 7vw, 46px); line-height: 1.3; font-weight: 650; letter-spacing: 1px; }
+    .hero p { max-width: 690px; margin: 17px 0 0; color: #eee7f5; font-size: 13px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .meta span { padding: 5px 10px; border: 1px solid #ffffff45; border-radius: 999px; color: #f2ecf7; font-size: 11px; }
+    .summary {
+      position: relative; margin-top: -22px; padding: 23px 25px 23px 67px;
+      border: 1px solid #e4dceb; border-radius: 16px; background: var(--paper);
+      box-shadow: 0 14px 38px #4f3a6717;
+    }
+    .summary::before {
+      content: "✓"; position: absolute; left: 24px; top: 24px;
+      display: grid; place-items: center; width: 28px; height: 28px;
+      border-radius: 50%; background: var(--green-soft); color: #6e927d; font-weight: 700;
+    }
+    .summary strong { display: block; margin-bottom: 5px; color: #604d72; font-size: 15px; }
+    .summary p { margin: 0; color: #74697c; font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 34px; align-items: start; padding: 38px 0 54px; }
+    .toc {
+      position: sticky; top: 20px; padding: 17px; border: 1px solid var(--line);
+      border-radius: 13px; background: #fbfaf7;
+    }
+    .toc strong { display: block; margin-bottom: 10px; color: #82758a; font-size: 11px; letter-spacing: 1.3px; }
+    .toc a { display: block; padding: 6px 0; color: #897d8d; font-size: 12px; text-decoration: none; }
+    .toc a:hover { color: var(--violet); }
+    .document { min-width: 0; }
+    .policy {
+      padding: 31px 34px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--paper); box-shadow: 0 4px 18px #3f34280a;
+    }
+    .policy + .policy { margin-top: 28px; }
+    .policy > h2 { margin: 0 0 8px; color: #5c466d; font-size: 25px; letter-spacing: 1px; }
+    .lead { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+    section { scroll-margin-top: 20px; padding-top: 23px; border-top: 1px solid #f0ece8; margin-top: 23px; }
+    section h3 { margin: 0 0 10px; color: #594962; font-size: 16px; font-weight: 600; }
+    section p, section li { color: #706a72; font-size: 13px; }
+    section p { margin: 9px 0; }
+    section ul { margin: 9px 0; padding-left: 22px; }
+    section li + li { margin-top: 6px; }
+    .note {
+      margin: 15px 0; padding: 13px 15px; border-radius: 10px;
+      background: var(--violet-soft); color: #70617c; font-size: 12px;
+    }
+    .note.warn { background: var(--amber-soft); color: #79664c; }
+    code {
+      padding: 1px 5px; border-radius: 4px; background: #f0ece7;
+      color: #645468; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .terms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 16px 0; }
+    .term-card { padding: 16px; border: 1px solid #ebe5df; border-radius: 11px; background: #fcfaf6; }
+    .term-card strong { display: block; margin-bottom: 5px; color: #685768; font-size: 12px; }
+    .term-card span { color: #867d86; font-size: 11px; line-height: 1.7; }
+    footer { padding: 0 0 48px; color: var(--soft); font-size: 11px; text-align: center; }
+    footer .line { width: 44px; height: 1px; margin: 0 auto 17px; background: #ddd6e3; }
+    @media (max-width: 720px) {
+      .hero { padding: 36px 20px 34px; }
+      .brand { margin-bottom: 26px; }
+      .hero-inner, main, footer { width: min(100% - 24px, 860px); }
+      .layout { display: block; padding-top: 30px; }
+      .toc { position: static; margin-bottom: 20px; }
+      .toc a { display: inline-block; margin-right: 13px; }
+      .policy { padding: 24px 19px; border-radius: 14px; }
+      .policy > h2 { font-size: 22px; }
+      .terms-grid { grid-template-columns: 1fr; }
+      .summary { padding: 20px 19px 20px 56px; }
+      .summary::before { left: 18px; top: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand"><span class="brand-mark">M</span><span><strong>MOTE</strong> · 拾念</span></div>
+      <h1>隐私政策与用户协议</h1>
+      <p>这份说明适用于 MOTE（中文名：拾念）安卓应用及其网页版本。我们尽量用清楚的语言说明数据存放位置、备份行为和使用边界。</p>
+      <div class="meta"><span>生效日期：2026 年 12 月 10 日</span><span>对应版本：1.2.1</span><span>开发者：AndrewDRIF</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="summary">
+      <strong>你的记录默认只保存在本机。</strong>
+      <p>MOTE 当前不需要账号，不含广告、统计或远程同步。我们不会主动收集、读取或上传你写下的记录。只有你主动导出并分享的备份才会离开应用，保存目的地由你选择。</p>
+    </div>
+
+    <div class="layout">
+      <nav class="toc" aria-label="页面目录">
+        <strong>页面目录</strong>
+        <a href="#privacy">隐私政策</a>
+        <a href="#collection">数据如何存放</a>
+        <a href="#backup">备份与第三方</a>
+        <a href="#deletion">删除与安全</a>
+        <a href="#terms">用户协议</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+
+      <article class="document">
+        <div class="policy">
+          <h2 id="privacy">隐私政策</h2>
+          <p class="lead">本政策说明 MOTE 如何处理你输入的内容，以及你在使用备份、系统分享和外部链接时需要注意的事项。</p>
+
+          <section id="scope">
+            <h3>1. 适用范围</h3>
+            <p>本政策适用于开发者 AndrewDRIF 提供的 MOTE 安卓安装包、开源代码生成的版本及网页版。GitHub、应用商店、安卓系统、输入法和网盘等第三方服务有自己的隐私政策，不适用本页。</p>
+          </section>
+
+          <section id="collection">
+            <h3>2. 记录与数据如何存放</h3>
+            <ul>
+              <li>你主动填写的标题、正文、分类、标签、优先级、星标、截止日期、完成状态和回收站状态会保存在当前设备的本地应用存储中。</li>
+              <li>当前版本没有登录、云同步、广告、用户画像、统计 SDK 或远程数据库，不要求姓名、手机号、位置、通讯录、相机或麦克风权限。</li>
+              <li>安卓版通过本地应用偏好存储保存数据；网页版通过当前浏览器的本地存储保存数据。它们不是同一份数据，也不会自动互通。</li>
+              <li>应用清单为跨平台运行组件声明了网络能力，但当前记录、排序、编辑和备份功能不会把记录发送给开发者。访问 GitHub、下载更新或打开外部链接时，由你的浏览器直接连接对应服务。</li>
+            </ul>
+          </section>
+
+          <section id="backup">
+            <h3>3. 备份、系统分享与第三方服务</h3>
+            <p>当你选择“导出全部记录”时，应用会生成一个 JSON 文件，并打开安卓系统分享面板或浏览器下载。文件包含明文记录。只有你主动选择接收方后，文件才会交给该接收方，例如微信、网盘或其他应用。</p>
+            <div class="note warn">备份文件没有加密。请勿发送给不可信的人，也不要公开在 GitHub Issues、社交媒体或公共链接中。文件一旦交给第三方，第三方如何保存和删除受其自己的政策约束。</div>
+            <p>安卓系统自动备份、设备迁移、输入法的语音识别、应用商店和 GitHub 均由第三方控制。你可以关闭系统备份，或在输入法和相关应用的设置中管理这些服务。</p>
+          </section>
+
+          <section id="deletion">
+            <h3>4. 保存期限、删除与安全</h3>
+            <ul>
+              <li>记录会一直保存在设备上，直到你将其完成、移入回收站并永久删除，或清除应用数据、卸载应用。</li>
+              <li>导出的备份文件不在应用控制范围内；如需删除，请到你当时保存它的位置操作。</li>
+              <li>开发者不保存你的记录副本，因此没有服务器端记录可供代为删除。</li>
+              <li>本地记录和备份不是加密数据。请使用手机锁屏，妥善保管设备，并定期备份重要内容。</li>
+            </ul>
+          </section>
+
+          <section id="children">
+            <h3>5. 未成年人</h3>
+            <p>MOTE 是通用记录工具，并非专门面向儿童设计。未满 14 周岁的用户应在监护人知情和指导下使用，不导入或分享不适合公开的个人信息。</p>
+          </section>
+
+          <section id="updates">
+            <h3>6. 政策更新</h3>
+            <p>如果未来加入账号、云同步、AI、图片、统计或其他会改变数据处理方式的功能，开发者会更新本页并在版本说明中指出版本与生效日期。重大变化应在新功能启用前说明。</p>
+          </section>
+        </div>
+
+        <div class="policy">
+          <h2 id="terms">用户协议</h2>
+          <p class="lead">使用 MOTE 表示你理解本地记录工具的能力和边界。本协议不排除法律赋予你的强制权利。</p>
+
+          <section>
+            <h3>1. 使用许可</h3>
+            <p>MOTE 源码采用 MIT 许可证，具体许可以仓库中的 <a href="https://github.com/AndrewDRIF/mote/blob/main/LICENSE"><code>LICENSE</code></a> 为准。MIT 许可证只约束软件使用、复制、修改和分发；本协议主要说明实际使用中的责任与边界。</p>
+          </section>
+
+          <section>
+            <h3>2. 你的内容与责任</h3>
+            <p>你保留自己写入内容的权利，并对内容及备份去向负责。不要使用本应用制作、保存或传播违法内容，不要侵犯他人隐私、商业秘密、知识产权或其他合法权益。</p>
+          </section>
+
+          <section>
+            <h3>3. 数据丢失与备份</h3>
+            <div class="terms-grid">
+              <div class="term-card"><strong>请在卸载前备份</strong><span>卸载、清除应用数据、设备损坏、系统迁移失败或误删除都可能使本地记录无法恢复。</span></div>
+              <div class="term-card"><strong>请自行保管备份</strong><span>导出的 JSON 文件不会自动同步。请确认保存成功，并保留可信任的副本。</span></div>
+              <div class="term-card"><strong>请核对版本兼容</strong><span>升级或回退前，先在当前版本导出备份；未来若改变数据格式，会在版本说明中注明。</span></div>
+              <div class="term-card"><strong>请勿公开私人信息</strong><span>反馈问题时不要上传真实记录、密码、密钥或未脱敏截图。</span></div>
+            </div>
+          </section>
+
+          <section>
+            <h3>4. 可用性与服务变更</h3>
+            <p>本应用按现状提供。开发者会尽力修复问题，但不保证所有安卓设备、系统版本、输入法或第三方分享服务都能无中断运行。功能、界面和数据格式可能随版本调整；更新说明会列出会影响用户的变化。</p>
+          </section>
+
+          <section>
+            <h3>5. 禁止行为</h3>
+            <p>不得利用 MOTE 绕过法律或平台限制，传播恶意软件，攻击他人系统，批量侵害他人权益，或冒充开发者发布带有欺骗性的安装包。</p>
+          </section>
+
+          <section>
+            <h3>6. 第三方与责任边界</h3>
+            <p>GitHub、安卓系统、输入法、网盘、微信、应用商店及浏览器由各自服务提供方运营。因其服务、账号、网络、分享行为或存储策略造成的问题，按其政策和法律处理。对因未备份、误删除、设备故障、第三方服务或用户分享造成的损失，开发者在法律允许的范围内不承担超出适用法律要求的责任。</p>
+          </section>
+
+          <section id="contact">
+            <h3>7. 联系与反馈</h3>
+            <p>功能建议和一般问题请通过 <a href="https://github.com/AndrewDRIF/mote/issues">GitHub Issues</a> 提交。请先移除个人信息和记录正文；GitHub Issues 是公开页面，不要在其中讨论私密数据。涉及安全漏洞时，也请使用最小必要信息描述，不公开可直接利用的细节和他人数据。</p>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="line"></div>
+    MOTE · 拾念　给每个念头一个去处　·　本页最后更新：2026 年 12 月 10 日
+  </footer>
+</body>
+</html>

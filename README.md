@@ -4,6 +4,7 @@
 
 项目主页：<https://github.com/AndrewDRIF/mote>
 版本下载与更新：<https://github.com/AndrewDRIF/mote/releases>
+隐私政策与用户协议：<https://andrewdrif.github.io/mote/privacy.html>
 
 正式签名发布使用项目根目录的 `正式签名打包.command`，第一次签名与 GitHub Release 的完整步骤见 `docs/PUBLISHING.md`。源码采用 MIT 许可证。
 
