@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/src/main/assets/public/
+android/.idea/
+.DS_Store
+*.keystore
+*.jks
+test-results/
+
+# Locally built install packages
+releases/
