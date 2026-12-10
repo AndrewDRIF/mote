@@ -12,7 +12,7 @@ android/.idea/
 test-results/
 
 # Locally built install packages
-releases/
+/releases/
 
 # Secrets, personal data and local logs
 .env
@@ -25,3 +25,7 @@ backups/
 coverage/
 docs/scratch/
 *.log
+android/signing.local.json
+*.pfx
+*.p8
+__pycache__/

@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">拾念</string>
     <string name="title_activity_main">拾念</string>
-    <string name="package_name">com.shinian.app</string>
-    <string name="custom_url_scheme">com.shinian.app</string>
+    <string name="package_name">io.github.andrewdrif.mote</string>
+    <string name="custom_url_scheme">io.github.andrewdrif.mote</string>
 </resources>

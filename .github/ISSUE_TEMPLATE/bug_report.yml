@@ -1,0 +1,23 @@
+name: 问题反馈
+description: 反馈崩溃、显示或数据操作问题
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 拾念版本
+      placeholder: 例如 1.2.1
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号与安卓版本
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤、期望结果和实际结果
+      description: 请勿上传私人记录、密码或未脱敏截图。
+    validations:
+      required: true

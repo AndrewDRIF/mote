@@ -1,6 +1,11 @@
-# 拾念
+# 拾念 · MOTE
 
 给每个念头一个去处。一个本地优先的记录与待办 APP，适配安卓手机，也可以在 Mac 浏览器使用。
+
+项目主页：<https://github.com/AndrewDRIF/mote>
+版本下载与更新：<https://github.com/AndrewDRIF/mote/releases>
+
+正式签名发布使用项目根目录的 `正式签名打包.command`，第一次签名与 GitHub Release 的完整步骤见 `docs/PUBLISHING.md`。源码采用 MIT 许可证。
 
 ## 已实现
 
@@ -16,13 +21,22 @@
 
 **当前边界**：截止日期只用于列表整理，不会弹出系统通知；尚未接入账号、云同步、AI 整理、语音转写、图片附件或桌面小组件。可以用安卓输入法自带的语音输入填写内容。数据不自动在 Mac 和手机间同步。
 
+## 1.2.1（2026-12-10）
+
+- 英文品牌由 `SHINIAN` 更名为 `MOTE`，中文名继续使用“拾念”。
+- Android 包名改为 `io.github.andrewdrif.mote`，正式 APK/AAB 使用开发者自持的 RSA 3072 位密钥签名。
+- 浏览器旧存储键会自动迁移到 MOTE 新键；安卓旧测试版可继续保留，与正式版并存。
+- 已通过正式包安装、旧备份导出和正式版导入验证。
+
+正式安装包：`releases/v1.2.1/mote-1.2.1-release.apk`。应用商店上传包：`releases/v1.2.1/mote-1.2.1-release.aab`。
+
 ## 1.2.0（2026-12-10）
 
 - 移入回收站的提示约 1.4 秒后淡出；删除的记录在“设置 → 回收站”恢复。
 - 新建页改为短页面，保存按钮固定在可视区底部；标题、优先级、日期、标签、星标收在“补充信息”里。
 - 安卓 Activity 明确使用 `adjustResize`，让页面可视区随软键盘缩小。
 - 数据格式不变，直接覆盖安装，不要卸载旧版。
-- 真机 vivo V2323A 已确认：新建时键盘自动弹出，保存按钮在键盘上方，无需下滑。
+- 已在安卓真机确认：新建时键盘自动弹出，保存按钮在键盘上方，无需下滑。
 
 1.2.0 安装包：`releases/拾念-1.2.0-debug.apk`。已通过前端构建、9 项核心规则测试、浏览器交互回归、安卓 debug 构建和签名校验；签名与 1.1.0 一致。
 
@@ -39,21 +53,12 @@
 
 版本计划见 `docs/ROADMAP.md`，更新记录见 `docs/CHANGELOG.md`，工程流程见 `docs/DEVELOPMENT.md`。
 
-## 本机环境（2026-12-10 已配置）
-
-- Node.js 24.24.0 / npm 11.21.3，安装在 `~/.local/opt/`，命令链接在 `~/.local/bin/`。
-- Android Studio Rabbit 3 / 2026.2.3，安装在 `/Applications/Android Studio.app`，首次启动向导已完成。
-- SDK：`~/Library/Android/sdk`，已安装 Android 36、Build Tools 35.0.0 / 36.0.0、Platform Tools。
-- Java：独立安装 Zulu OpenJDK 21。当前 Android Studio 自带 Java 25，因此本项目使用独立 Java 21；Gradle 8.14.3 已验证可正常启动并成功构建 debug APK。
-- 终端环境变量位于 `~/.zprofile`。新开终端生效；已有终端可执行 `source ~/.zprofile`。
-- 本机 SDK 路径写在 `android/local.properties`；Android Studio 的 Gradle Java 路径写在 `android/.gradle/config.properties`，均为本机配置，不应提交到 Git。
-
 ## 1. 先在 Mac 运行
 
 安装 [Node.js 24 LTS](https://nodejs.org/)（带 npm），重新打开终端。项目用 Capacitor 8；Node 至少需要 22，推荐使用 24。
 
 ```bash
-cd "/Users/liguangfei/CodexProjects/AI与算法/代码项目/daiban_app"
+cd "/你的项目路径/daiban_app"
 npm ci
 npm run dev
 ```
@@ -97,7 +102,7 @@ npm run android:open
 
 这是用于自己体验的 debug APK。正式分发时使用 **Build → Generate Signed App Bundle / APK** 创建 release 签名包。妥善保管签名密钥，以后覆盖安装必须使用相同包名和签名。不要把密钥提交到 Git。
 
-**2026-12-10 已完成本机配置和安卓编译**：`./gradlew :app:assembleDebug` 成功，最新版 APK 位于 `releases/拾念-1.1.0-debug.apk`（约 4.1 MB），也可在上述默认输出目录找到。安装包已检查签名与应用信息，Android Studio 已识别连接的 vivo V2323A，尚未安装到手机进行运行验证。你可以直接把 `releases/` 中的 APK 传到手机安装，无需再次完成环境安装。
+debug 构建成功后会输出 `android/app/build/outputs/apk/debug/app-debug.apk`。正式分发包请按 `docs/PUBLISHING.md` 使用独立的签名密钥构建。
 
 ### 后续更新
 
@@ -106,7 +111,7 @@ npm run android:sync
 npm run android:open
 ```
 
-重新 Run 或构建 APK 覆盖安装。保持 `com.shinian.app` 包名、使用同一签名，通常可保留应用数据；更新前仍建议备份。**不要先卸载旧版**，卸载、清除应用数据都会导致本地记录丢失。
+重新 Run 或构建 APK 覆盖安装。保持 `io.github.andrewdrif.mote` 包名、使用同一签名，通常可保留应用数据；更新前仍建议备份。**不要先卸载旧版**，卸载、清除应用数据都会导致本地记录丢失。
 
 ## 3. 数据备份与恢复
 
@@ -129,7 +134,8 @@ src/controls.tsx     日期日历、排序菜单、自动消散提示
 src/domain.test.ts   查询与备份规则测试
 android/             Capacitor 原生安卓工程
 capacitor.config.ts  包名、名称与网页输出配置
-scripts/             图标生成、浏览器端到端验证
+scripts/             图标、浏览器验证、正式签名与 GitHub 发布脚本
+docs/                需求、版本流程和首次发布指南
 ```
 
 界面不直接读写存储。可以替换 `EntryRepository` 为 SQLite/远端同步实现，同时保留记录结构。当前 Preferences（安卓）/localStorage（网页）适合个人文字记录，记录量大或接入附件时应迁移到数据库，不应把图片直接塞进 JSON。未来添加云同步需要设备时钟冲突处理、永久删除墓碑、认证和加密设计；当前备份合并不是实时同步协议。
