@@ -1,4 +1,4 @@
-package com.shinian.app;
+package io.github.andrewdrif.mote;
 
 import com.getcapacitor.BridgeActivity;
 

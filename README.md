@@ -1,9 +1,9 @@
-# 拾念
+# 拾念 · MOTE
 
 给每个念头一个去处。一个本地优先的记录与待办 APP，适配安卓手机，也可以在 Mac 浏览器使用。
 
-项目主页：<https://github.com/AndrewDRIF/shinian>
-版本下载与更新：<https://github.com/AndrewDRIF/shinian/releases>
+项目主页：<https://github.com/AndrewDRIF/mote>
+版本下载与更新：<https://github.com/AndrewDRIF/mote/releases>
 
 正式签名发布使用项目根目录的 `正式签名打包.command`，第一次签名与 GitHub Release 的完整步骤见 `docs/PUBLISHING.md`。源码采用 MIT 许可证。
 
@@ -102,7 +102,7 @@ npm run android:sync
 npm run android:open
 ```
 
-重新 Run 或构建 APK 覆盖安装。保持 `com.shinian.app` 包名、使用同一签名，通常可保留应用数据；更新前仍建议备份。**不要先卸载旧版**，卸载、清除应用数据都会导致本地记录丢失。
+重新 Run 或构建 APK 覆盖安装。保持 `io.github.andrewdrif.mote` 包名、使用同一签名，通常可保留应用数据；更新前仍建议备份。**不要先卸载旧版**，卸载、清除应用数据都会导致本地记录丢失。
 
 ## 3. 数据备份与恢复
 

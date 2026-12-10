@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 def releaseSigning = [
-    storeFile: System.getenv('SHINIAN_KEYSTORE'),
-    storePassword: System.getenv('SHINIAN_STORE_PASSWORD'),
-    keyAlias: System.getenv('SHINIAN_KEY_ALIAS'),
-    keyPassword: System.getenv('SHINIAN_KEY_PASSWORD')
+    storeFile: System.getenv('MOTE_KEYSTORE'),
+    storePassword: System.getenv('MOTE_STORE_PASSWORD'),
+    keyAlias: System.getenv('MOTE_KEY_ALIAS'),
+    keyPassword: System.getenv('MOTE_KEY_PASSWORD')
 ]
 def hasReleaseSigning = releaseSigning.values().every { it != null && !it.isEmpty() }
 if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') } && !hasReleaseSigning) {
@@ -12,10 +12,10 @@ if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
 }
 
 android {
-    namespace = "com.shinian.app"
+    namespace = "io.github.andrewdrif.mote"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.shinian.app"
+        applicationId "io.github.andrewdrif.mote"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 4

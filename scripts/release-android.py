@@ -46,7 +46,7 @@ def password(prompt, confirm=False):
 
 def certificate_digest(keystore, alias, environment):
     result = run(['keytool', '-exportcert', '-rfc', '-keystore', str(keystore),
-                  '-alias', alias, '-storepass:env', 'SHINIAN_STORE_PASSWORD'], environment, True)
+                  '-alias', alias, '-storepass:env', 'MOTE_STORE_PASSWORD'], environment, True)
     import base64
     encoded = re.search(r'-----BEGIN CERTIFICATE-----(.*?)-----END CERTIFICATE-----', result.stdout, re.S)
     if not encoded:
@@ -70,12 +70,12 @@ def main():
             raise ValueError(f'原密钥文件不存在：{keystore}。请恢复原密钥，不能生成新密钥替代。')
         signing_password = password('请输入已有正式密钥密码：')
     else:
-        default = Path.home() / 'Library/Application Support/Shinian/signing/shinian-release.p12'
+        default = Path.home() / 'Library/Application Support/MOTE/signing/mote-release.p12'
         selected = input(f'密钥保存路径 [回车使用 {default}]：').strip()
         keystore = Path(selected).expanduser().resolve() if selected else default
         if keystore == ROOT or ROOT in keystore.parents:
             raise ValueError('密钥必须保存在项目目录之外，避免意外公开。')
-        alias = input('密钥别名 [回车使用 shinian]：').strip() or 'shinian'
+        alias = input('密钥别名 [回车使用 mote]：').strip() or 'mote'
         if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', alias):
             raise ValueError('别名只能包含英文字母、数字、下划线和短横线。')
         if keystore.exists():
@@ -84,15 +84,15 @@ def main():
         else:
             signing_password = password('为正式密钥设置密码：', confirm=True)
             keystore.parent.mkdir(parents=True, exist_ok=True)
-            environment = {**os.environ, 'SHINIAN_STORE_PASSWORD': signing_password}
+            environment = {**os.environ, 'MOTE_STORE_PASSWORD': signing_password}
             run(['keytool', '-genkeypair', '-noprompt', '-storetype', 'PKCS12', '-keystore', str(keystore),
                  '-alias', alias, '-keyalg', 'RSA', '-keysize', '3072', '-validity', '10000',
-                 '-dname', 'CN=Shinian Developer', '-storepass:env', 'SHINIAN_STORE_PASSWORD',
-                 '-keypass:env', 'SHINIAN_STORE_PASSWORD'], environment)
+                 '-dname', 'CN=MOTE Developer', '-storepass:env', 'MOTE_STORE_PASSWORD',
+                 '-keypass:env', 'MOTE_STORE_PASSWORD'], environment)
             keystore.chmod(0o600)
         configuration = {'storeFile': str(keystore), 'keyAlias': alias}
-    environment = {**os.environ, 'SHINIAN_KEYSTORE': str(keystore), 'SHINIAN_KEY_ALIAS': alias,
-                   'SHINIAN_STORE_PASSWORD': signing_password, 'SHINIAN_KEY_PASSWORD': signing_password}
+    environment = {**os.environ, 'MOTE_KEYSTORE': str(keystore), 'MOTE_KEY_ALIAS': alias,
+                   'MOTE_STORE_PASSWORD': signing_password, 'MOTE_KEY_PASSWORD': signing_password}
     expected_digest = certificate_digest(keystore, alias, environment)
     if configuration.get('certificateSha256') and configuration['certificateSha256'] != expected_digest:
         raise ValueError('证书与之前的正式签名不一致，已停止构建。')
@@ -131,7 +131,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix='.signing-') as staging:
         staging_path = Path(staging)
         checksums = []
-        for source, name in [(apk, f'shinian-{version}-release.apk'), (aab, f'shinian-{version}-release.aab')]:
+        for source, name in [(apk, f'mote-{version}-release.apk'), (aab, f'mote-{version}-release.aab')]:
             target = staging_path / name
             shutil.copy2(source, target)
             checksums.append(f'{hashlib.sha256(target.read_bytes()).hexdigest()}  {name}')

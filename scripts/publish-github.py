@@ -40,7 +40,7 @@ def run(arguments, capture=True):
 def main():
     global PROXY, ENVIRONMENT
     parser = argparse.ArgumentParser(description='Publish reviewed signed artifacts to a public GitHub repository.')
-    parser.add_argument('repository', help='GitHub account/repository, for example yourname/shinian')
+    parser.add_argument('repository', help='GitHub account/repository, for example yourname/mote')
     arguments = parser.parse_args()
     repository = arguments.repository
     if not re.fullmatch(r'[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+', repository):
@@ -63,7 +63,7 @@ def main():
     if forbidden:
         raise ValueError('仓库包含不应公开的本机或密钥文件：' + ', '.join(forbidden))
     folder = ROOT / 'releases' / tag
-    names = [f'shinian-{version}-release.apk', f'shinian-{version}-release.aab']
+    names = [f'mote-{version}-release.apk', f'mote-{version}-release.aab']
     expected = {line.split('  ', 1)[1]: line.split('  ', 1)[0] for line in (folder / 'SHA256SUMS.txt').read_text().splitlines()}
     for name in names:
         if hashlib.sha256((folder / name).read_bytes()).hexdigest() != expected.get(name):

@@ -14,7 +14,7 @@
 | AAB | 应用商店的上传文件 | 交给 Google Play，由商店生成安装包；不能直接点开安装 |
 | 密钥库 `.p12` | 带密码保护的签名文件 | 保存正式私钥和公开证书 |
 | 私钥 | 开发者的电子签字工具 | 用来签安装包，必须保密 |
-| 密钥别名 | 文件里面这把钥匙的名字 | 本项目默认 `shinian`，可以自行改名 |
+| 密钥别名 | 文件里面这把钥匙的名字 | 新密钥默认 `mote`，已有密钥沿用配置中的别名 |
 | 密码 | 打开签名文件的密码 | 自己设置，并保存在密码管理器中 |
 | 证书指纹 | 签名的公开识别码 | 可以公开，用来核对来源，不能用来冒充签名 |
 
@@ -30,8 +30,8 @@ npm run android:release
 
 脚本会依次询问：
 
-1. 密钥文件保存路径。默认放在 `~/Library/Application Support/Shinian/signing/`，必须在项目目录之外。
-2. 别名。直接回车使用 `shinian`。
+1. 密钥文件保存路径。新密钥默认放在 `~/Library/Application Support/MOTE/signing/`，已有密钥沿用签名配置中的原路径；必须在项目目录之外。
+2. 别名。新密钥直接回车使用 `mote`；已有密钥会自动沿用原别名。
 3. 密码及确认。输入时没有星号也没有字符，这是正常的，不要把密码发到聊天或提交到 Git。
 
 项目内的 `android/signing.local.json` 只记录路径、别名和公开证书指纹，已被 Git 忽略，不含密码。再次打包使用原密钥，只询问密码。
@@ -44,8 +44,8 @@ npm run android:release
 
 ```text
 releases/v1.2.1/
-  shinian-1.2.1-release.apk
-  shinian-1.2.1-release.aab
+  mote-1.2.1-release.apk
+  mote-1.2.1-release.aab
   SHA256SUMS.txt
   SIGNING-CERTIFICATE.txt
 ```
@@ -78,7 +78,7 @@ gh auth setup-git
 在功能分支完成准备，真机确认正式包运行正常后，按 `docs/DEVELOPMENT.md` 提交、合并到 main 并打新标签。不要移动已经发布过的旧标签。
 
 ```bash
-npm run github:publish -- 你的GitHub用户名/shinian
+npm run github:publish -- 你的GitHub用户名/mote
 ```
 
 也可以先完成正式签名和真机验证、合并新版本标签后，直接双击项目根目录的 `发布到GitHub.command`。若尚未登录，它会在终端启动 GitHub 官方网页登录流程；登录完成后继续发布。

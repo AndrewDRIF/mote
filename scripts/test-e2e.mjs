@@ -202,9 +202,9 @@ try {
   await context.setOffline(true); await page.reload(); await count(3); await context.setOffline(false);
   // Corrupt existing storage must not be silently replaced by an empty snapshot.
   const brokenContext = await browser.newContext(); const broken = await brokenContext.newPage();
-  await broken.addInitScript(() => localStorage.setItem('shinian.data.v1', '{bad-data'));
+  await broken.addInitScript(() => localStorage.setItem('mote.data.v1', '{bad-data'));
   await broken.goto(url); await visible(broken.getByText('暂时无法打开本地空间'));
-  assert.equal(await broken.evaluate(() => localStorage.getItem('shinian.data.v1')), '{bad-data');
+  assert.equal(await broken.evaluate(() => localStorage.getItem('mote.data.v1')), '{bad-data');
   await brokenContext.close();
   const lanContext = await browser.newContext(); const lan = await lanContext.newPage();
   await lan.addInitScript(() => Object.defineProperty(crypto, 'randomUUID', { value: undefined }));
@@ -222,7 +222,7 @@ try {
   await old.goto(url); await visible(old.getByRole('heading', { name: '原来记录的内容' }));
   await old.getByRole('button', { name: '添加星标' }).click();
   await visible(old.getByRole('button', { name: '取消星标' }));
-  const migrated = await old.evaluate(() => JSON.parse(localStorage.getItem('shinian.data.v1')));
+  const migrated = await old.evaluate(() => JSON.parse(localStorage.getItem('mote.data.v1')));
   assert.equal(migrated.version, 2); assert.equal(migrated.entries[0].priority, 'high');
   assert.equal(migrated.entries[0].id, legacyEntry.id);
   await legacy.close();

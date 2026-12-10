@@ -8,7 +8,7 @@ export default defineConfig({
     injectRegister: false,
     includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png'],
     manifest: {
-      name: '拾念 · 给每个念头一个去处', short_name: '拾念', lang: 'zh-CN',
+      name: 'MOTE · 拾念 · 给每个念头一个去处', short_name: '拾念', lang: 'zh-CN',
       description: '快速记录灵感、待办、待查与文案，离线也能用。',
       theme_color: '#7560a5', background_color: '#f7f6f2', display: 'standalone',
       start_url: '/', icons: [
